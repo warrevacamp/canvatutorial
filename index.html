@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Canva Academy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <h1 class="logo">Canva Academy</h1>
+    <button class="burger" id="burgerBtn">☰</button>
+
+    <div class="nav-links" id="navLinks">
+      <button data-view="login" id="navLogin">Inloggen</button>
+      <button data-view="register" id="navRegister">Registreren</button>
+
+      <button data-view="dashboard" id="navDashboard" class="hidden">Dashboard</button>
+      <button data-view="learn" id="navLearn" class="hidden">Leren</button>
+      <button data-view="helpdesk" id="navHelpdesk" class="hidden">Helpdesk</button>
+      <button data-view="account" id="accountBtn" class="hidden">Account</button>
+      <button data-view="admin" id="adminBtn" class="hidden">Admin</button>
+
+      <button id="logoutBtn" class="hidden">Uitloggen</button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- LOGIN -->
+    <section id="login" class="view active">
+      <div class="card">
+        <h2>Inloggen</h2>
+        <form id="loginForm">
+          <input id="loginUser" placeholder="Gebruikersnaam">
+          <input id="loginPass" type="password" placeholder="Wachtwoord">
+          <button type="submit" class="btn">Inloggen</button>
+        </form>
+        <p id="loginMsg" class="error"></p>
+        <button id="forgotBtn" class="link-btn">Wachtwoord vergeten?</button>
+      </div>
+    </section>
+
+    <!-- WACHTWOORD VERGETEN -->
+    <section id="forgot" class="view">
+      <div class="card">
+        <h2>Wachtwoord herstellen</h2>
+        <input id="forgotUser" placeholder="Gebruikersnaam">
+        <button id="resetPassBtn" class="btn">Nieuw wachtwoord instellen</button>
+        <p id="forgotMsg"></p>
+      </div>
+    </section>
+
+    <!-- REGISTREREN -->
+    <section id="register" class="view">
+      <div class="card">
+        <h2>Account maken</h2>
+        <form id="registerForm">
+          <input id="regUser" placeholder="Gebruikersnaam">
+          <input id="regPass" type="password" placeholder="Wachtwoord">
+          <select id="regPlan">
+            <option value="">Kies leerplan</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Gevorderd</option>
+            <option value="advanced">Expert</option>
+          </select>
+          <button type="submit" class="btn">Account maken</button>
+        </form>
+        <p id="regMsg" class="error"></p>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+      <div class="card">
+        <h2 id="dashTitle"></h2>
+        <p id="dashPlan"></p>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="account" class="view">
+      <div class="card">
+        <h2>Account instellingen</h2>
+
+        <h3>Thema</h3>
+        <select id="themeSelect">
+          <option value="default">Standaard</option>
+          <option value="dark">Donker</option>
+          <option value="light">Licht</option>
+        </select>
+
+        <h3>Wachtwoord wijzigen</h3>
+        <input id="newPass" type="password" placeholder="Nieuw wachtwoord">
+        <button id="savePass" class="btn">Opslaan</button>
+
+        <p id="accountMsg"></p>
+      </div>
+    </section>
+
+    <!-- CURSUS OVERZICHT -->
+    <section id="learn" class="view">
+      <div class="card">
+        <h2>Cursussen</h2>
+
+        <div class="courses-grid">
+
+          <div class="course">
+            <h3>Canva voor Beginners</h3>
+            <p>Leer de basis van Canva.</p>
+            <button class="btn openCourse" data-course="beginner">Start cursus</button>
+          </div>
+
+          <div class="course">
+            <h3>Canva Gevorderd</h3>
+            <p>Word beter in animaties en branding.</p>
+            <button class="btn openCourse" data-course="intermediate">Start cursus</button>
+          </div>
+
+          <div class="course">
+            <h3>Canva Expert</h3>
+            <p>Leer AI‑tools, effecten en automatisatie.</p>
+            <button class="btn openCourse" data-course="advanced">Start cursus</button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CURSUS DETAIL -->
+    <section id="courseDetail" class="view">
+      <div class="card">
+        <h2 id="courseTitle"></h2>
+
+        <div id="progressBarContainer">
+          <div id="progressBar"></div>
+        </div>
+
+        <div id="lessonList"></div>
+
+        <button class="btn" id="backToCourses">Terug naar cursussen</button>
+      </div>
+    </section>
+
+    <!-- LES DETAIL -->
+    <section id="lessonDetail" class="view">
+      <div class="card">
+        <h2 id="lessonTitle"></h2>
+        <p id="lessonContent"></p>
+
+        <h3>Opdracht</h3>
+        <p id="lessonTask"></p>
+
+        <button class="btn" id="markDone">Markeer als voltooid</button>
+        <button class="btn" id="nextLesson">Volgende les</button>
+        <button class="btn secondary" id="backToCourse">Terug naar cursus</button>
+      </div>
+    </section>
+
+    <!-- CERTIFICAAT -->
+    <section id="certificate" class="view">
+      <div class="card">
+        <h2>Proficiat!</h2>
+        <p>Je hebt deze cursus volledig voltooid.</p>
+
+        <img id="certImage" src="certificate.png" class="cert">
+
+        <button class="btn" id="backToLearn">Terug naar cursussen</button>
+      </div>
+    </section>
+
+    <!-- HELPDESK -->
+    <section id="helpdesk" class="view">
+      <div class="card">
+        <h2>Helpdesk – Meld een fout</h2>
+
+        <input id="helpName" placeholder="Jouw naam">
+        <input id="helpEmail" placeholder="Jouw e-mail">
+        <input id="helpPage" placeholder="Waar gebeurde de fout? (bv. Dashboard)">
+        <textarea id="helpMessage" placeholder="Beschrijf de fout..." rows="5"></textarea>
+
+        <label class="fileLabel">
+          Screenshot uploaden (optioneel)
+          <input type="file" id="helpFile" accept="image/*">
+        </label>
+
+        <button id="helpSend" class="btn">Verstuur melding</button>
+
+        <p id="helpMsg"></p>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="view">
+      <div class="card">
+        <h2>Admin paneel</h2>
+
+        <button id="addUserBtn" class="btn">Nieuwe gebruiker toevoegen</button>
+
+        <table id="userTable">
+          <thead>
+            <tr>
+              <th>Gebruiker</th>
+              <th>Rol</th>
+              <th>Leerplan</th>
+              <th>Actie</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL NIEUWE GEBRUIKER -->
+  <div id="addUserModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Nieuwe gebruiker</h3>
+      <input id="newUserName" placeholder="Gebruikersnaam">
+      <input id="newUserPass" type="password" placeholder="Wachtwoord">
+      <select id="newUserPlan">
+        <option value="">Kies leerplan</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Gevorderd</option>
+        <option value="advanced">Expert</option>
+      </select>
+      <button id="saveNewUser" class="btn">Opslaan</button>
+      <button id="cancelNewUser" class="btn secondary">Annuleren</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
